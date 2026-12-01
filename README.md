@@ -1,36 +1,51 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+﻿# DevPulse Frontend
 
-## Getting Started
+Next.js dashboard for **DevPulse**, an API webhook inspector and uptime monitor. It talks to the companion API: [devpulse-backend](https://github.com/Ibrahim-Alaa-Ibrahim/devpulse-backend).
 
-First, run the development server:
+## Pages
+
+| Route | What it does |
+|---|---|
+| `/` | Home page with a backend connection test |
+| `/endpoints` | List and create webhook endpoints, each with its receiving URL |
+| `/endpoints/[id]` | Live list of received requests (body, query, headers), refreshed every 3 seconds |
+| `/monitors` | Add websites to monitor and see status, response time, uptime, and recent checks, refreshed every 5 seconds |
+
+## Tech stack
+
+- Next.js 16 (App Router, Turbopack, Cache Components)
+- React and TypeScript
+- Tailwind CSS
+
+## Getting started
+
+The backend must be running first (see its README). By default the dashboard expects it at `http://localhost:4000`.
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To use a different backend address, create `.env.local`:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```env
+NEXT_PUBLIC_API_URL=http://localhost:4000
+```
 
-## Learn More
+## Scripts
 
-To learn more about Next.js, take a look at the following resources:
+| Command | Description |
+|---|---|
+| `npm run dev` | Start the development server |
+| `npm run build` | Production build (also type-checks the project) |
+| `npm run start` | Serve the production build |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Notes
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Data is refreshed by polling the API. There are no websockets yet.
+- The endpoint details page reads the route parameter inside a `Suspense` boundary, which is required when Cache Components is enabled.
+- There is no login. See the backend README for the known limitations.
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Project structure
